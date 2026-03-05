@@ -1,0 +1,454 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Announcement {
+  author: User!
+  club: Club!
+  content: String!
+  createdAt: DateTime!
+  id: ID!
+  pinned: Boolean!
+  title: String!
+  updatedAt: DateTime!
+}
+
+type AuthPayload {
+  accessToken: String!
+  mfaRequired: Boolean!
+  mfaToken: String
+  refreshToken: String!
+  user: User!
+}
+
+type ChatRoom {
+  club: Club
+  createdAt: DateTime!
+  id: ID!
+  messages: [Message!]!
+  name: String!
+  participants: [User!]!
+  type: ChatRoomType!
+}
+
+"""Type of chat room"""
+enum ChatRoomType {
+  CLUB
+  DIRECT
+  GROUP
+}
+
+type Club {
+  announcements: [Announcement!]!
+  approvalStatus: ClubApprovalStatus!
+  category: ClubCategory!
+  createdAt: DateTime!
+  description: String!
+  events: [Event!]!
+  id: ID!
+  image: String!
+  institution: Institution
+  institutionId: String
+  inviteCode: String
+  isActive: Boolean!
+  logo: String
+  media: [ClubMedia!]!
+  meetingLocation: String
+  meetingTime: String
+  memberCount: Float!
+  members: [ClubMember!]!
+  name: String!
+  updatedAt: DateTime!
+  visibility: ClubVisibility!
+}
+
+"""Whether the club has been approved by institution admins"""
+enum ClubApprovalStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+"""Category of the club"""
+enum ClubCategory {
+  ACADEMIC
+  ARTS
+  COMMUNITY
+  OTHER
+  SPORTS
+  TECHNOLOGY
+}
+
+type ClubMedia {
+  caption: String
+  club: Club!
+  createdAt: DateTime!
+  id: ID!
+  isPrimary: Boolean!
+  type: ClubMediaType!
+  uploadedBy: User
+  url: String!
+}
+
+"""Type of club media"""
+enum ClubMediaType {
+  COVER
+  GALLERY
+  LOGO
+}
+
+type ClubMember {
+  approvedAt: DateTime
+  club: Club!
+  id: ID!
+  joinedAt: DateTime!
+  requestedAt: DateTime!
+  role: ClubMemberRole!
+  status: MembershipStatus!
+  user: User!
+}
+
+"""Role of the member in the club"""
+enum ClubMemberRole {
+  MEMBER
+  OFFICER
+  PRESIDENT
+}
+
+"""
+PUBLIC_OPEN: anyone can see & join instantly. PUBLIC_REQUEST: anyone can see & request to join. RESTRICTED: page visible but internal content hidden to non-members, anyone can request. PRIVATE: only accessible via invite code.
+"""
+enum ClubVisibility {
+  PRIVATE
+  PUBLIC_OPEN
+  PUBLIC_REQUEST
+  RESTRICTED
+}
+
+input CreateAnnouncementInput {
+  clubId: ID!
+  content: String!
+  pinned: Boolean = false
+  title: String!
+}
+
+input CreateChatRoomInput {
+  name: String!
+  participantIds: [ID!]
+  type: ChatRoomType
+}
+
+input CreateClubInput {
+  category: ClubCategory
+  description: String!
+  image: String
+  institutionId: ID
+  logo: String
+  meetingLocation: String
+  meetingTime: String
+  name: String!
+  visibility: ClubVisibility
+}
+
+input CreateEventInput {
+  clubId: ID!
+  description: String!
+  endDate: DateTime!
+  location: String
+  startDate: DateTime!
+  title: String!
+}
+
+input CreateInstitutionInput {
+  description: String!
+  domain: String
+  logo: String
+  name: String!
+  slug: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Event {
+  attendeeCount: Float!
+  attendees: [User!]!
+  club: Club!
+  createdAt: DateTime!
+  createdBy: User!
+  description: String!
+  endDate: DateTime!
+  id: ID!
+  location: String
+  startDate: DateTime!
+  title: String!
+  updatedAt: DateTime!
+}
+
+type Institution {
+  clubCount: Float!
+  clubs: [Club!]!
+  createdAt: DateTime!
+  createdBy: User
+  createdById: String
+  description: String!
+  domain: String
+  id: ID!
+  isActive: Boolean!
+  logo: String
+  memberCount: Float!
+  members: [InstitutionMember!]!
+  name: String!
+  rejectionReason: String
+  restrictClubsToMembers: Boolean!
+  reviewedAt: DateTime
+  reviewedById: String
+  slug: String!
+  status: InstitutionStatus!
+  updatedAt: DateTime!
+}
+
+type InstitutionMember {
+  approvedAt: DateTime
+  id: ID!
+  institution: Institution!
+  requestedAt: DateTime!
+  role: InstitutionMemberRole!
+  status: MembershipStatus!
+  user: User!
+}
+
+"""Role of the member in the institution"""
+enum InstitutionMemberRole {
+  ADMIN
+  MEMBER
+  MODERATOR
+  OWNER
+}
+
+"""Approval status for an institution"""
+enum InstitutionStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+"""Status of membership request"""
+enum MembershipStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+type Message {
+  chatRoom: ChatRoom!
+  content: String!
+  createdAt: DateTime!
+  id: ID!
+  sender: User!
+}
+
+type Mutation {
+  addChatRoomParticipant(chatRoomId: ID!, userId: ID!): ChatRoom!
+  addClubMedia(caption: String, clubId: ID!, type: ClubMediaType!, url: String!): ClubMedia!
+  approveClub(clubId: ID!): Club!
+  approveClubMember(clubId: ID!, userId: ID!): ClubMember!
+  approveInstitution(id: ID!): Institution!
+  approveInstitutionMember(institutionId: ID!, userId: ID!): InstitutionMember!
+  cancelEventRsvp(eventId: ID!): Event!
+  createAnnouncement(input: CreateAnnouncementInput!): Announcement!
+  createChatRoom(input: CreateChatRoomInput!): ChatRoom!
+  createClub(input: CreateClubInput!): Club!
+  createEvent(input: CreateEventInput!): Event!
+  createInstitution(input: CreateInstitutionInput!): Institution!
+  deleteInstitution(id: ID!): Boolean!
+  deleteMessage(id: ID!): Boolean!
+  getOrCreateDirectChat(userId: ID!): ChatRoom!
+  joinClubByInviteCode(inviteCode: String!): ClubMember!
+  leaveChatRoom(chatRoomId: ID!): Boolean!
+  leaveClub(clubId: ID!): Boolean!
+  leaveInstitution(institutionId: ID!): Boolean!
+  login(input: LoginInput!): AuthPayload!
+  refreshToken(refreshToken: String!): AuthPayload!
+  regenerateClubInviteCode(clubId: ID!): Club!
+  register(input: RegisterInput!): AuthPayload!
+  rejectClub(clubId: ID!): Club!
+  rejectClubMember(clubId: ID!, userId: ID!): ClubMember!
+  rejectInstitution(id: ID!, reason: String!): Institution!
+  rejectInstitutionMember(institutionId: ID!, userId: ID!): InstitutionMember!
+  removeAnnouncement(id: ID!): Boolean!
+  removeClub(id: ID!): Boolean!
+  removeClubMedia(mediaId: ID!): Boolean!
+  removeClubMember(clubId: ID!, userId: ID!): Boolean!
+  removeEvent(id: ID!): Boolean!
+  removeInstitutionMember(institutionId: ID!, userId: ID!): Boolean!
+  removeUser(id: ID!): Boolean!
+  requestToJoinClub(clubId: ID!): ClubMember!
+  requestToJoinInstitution(institutionId: ID!): InstitutionMember!
+  resendMfaCode(mfaToken: String!): Boolean!
+  resendVerificationEmail: Boolean!
+  rsvpToEvent(eventId: ID!): Event!
+  sendMessage(input: SendMessageInput!): Message!
+  toggleAnnouncementPin(id: ID!): Announcement!
+  updateAnnouncement(id: ID!, input: UpdateAnnouncementInput!): Announcement!
+  updateClub(id: ID!, input: UpdateClubInput!): Club!
+  updateClubMemberRole(clubId: ID!, role: ClubMemberRole!, userId: ID!): ClubMember!
+  updateEvent(id: ID!, input: UpdateEventInput!): Event!
+  updateInstitution(input: UpdateInstitutionInput!): Institution!
+  updateInstitutionMemberRole(institutionId: ID!, role: InstitutionMemberRole!, userId: ID!): InstitutionMember!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  verifyMfa(code: String!, mfaToken: String!): AuthPayload!
+}
+
+type Query {
+  announcement(id: ID!): Announcement!
+  announcements(clubId: ID): [Announcement!]!
+  chatRoom(id: ID!): ChatRoom!
+  club(id: ID!): Club!
+  clubs(category: ClubCategory, institutionId: ID): [Club!]!
+  currentUser: User!
+  event(id: ID!): Event!
+  events(clubId: ID): [Event!]!
+  eventsByDateRange(endDate: DateTime!, startDate: DateTime!): [Event!]!
+  institution(id: ID!): Institution!
+  institutionBySlug(slug: String!): Institution!
+  institutions: [Institution!]!
+  me: User!
+  messageableUsers: [User!]!
+  messages(chatRoomId: ID!, limit: Float = 50, offset: Float = 0): [Message!]!
+  myChatRooms: [ChatRoom!]!
+  myInstitutionRequests: [Institution!]!
+  myInstitutions: [Institution!]!
+  pendingClubRequests(clubId: ID!): [ClubMember!]!
+  pendingClubsForInstitution(institutionId: ID!): [Club!]!
+  pendingInstitutionRequests(institutionId: ID!): [InstitutionMember!]!
+  pendingInstitutions: [Institution!]!
+  publicProfile(id: ID!): User!
+  searchClubs(institutionId: ID, query: String!): [Club!]!
+  upcomingEvents(limit: Float = 10): [Event!]!
+  user(id: ID!): User!
+  users: [User!]!
+}
+
+input RegisterInput {
+  avatar: String
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+}
+
+input SendMessageInput {
+  chatRoomId: ID!
+  content: String!
+}
+
+type Subscription {
+  announcementCreated(clubId: ID): Announcement!
+  messageReceived(chatRoomId: ID!): Message!
+}
+
+input UpdateAnnouncementInput {
+  clubId: ID
+  content: String
+  pinned: Boolean
+  title: String
+}
+
+input UpdateClubInput {
+  category: ClubCategory
+  description: String
+  image: String
+  institutionId: ID
+  isActive: Boolean
+  logo: String
+  meetingLocation: String
+  meetingTime: String
+  name: String
+  visibility: ClubVisibility
+}
+
+input UpdateEventInput {
+  clubId: ID
+  description: String
+  endDate: DateTime
+  location: String
+  startDate: DateTime
+  title: String
+}
+
+input UpdateInstitutionInput {
+  description: String
+  domain: String
+  id: ID!
+  logo: String
+  name: String
+  restrictClubsToMembers: Boolean
+  slug: String
+}
+
+input UpdateUserInput {
+  avatar: String
+  bio: String
+  displayName: String
+  email: String
+  firstName: String
+  graduationYear: Int
+  instagram: String
+  lastName: String
+  linkedIn: String
+  major: String
+  mfaEnabled: Boolean
+  password: String
+  pronouns: String
+  showEmail: Boolean
+  showGraduationYear: Boolean
+  showMajor: Boolean
+  showPronouns: Boolean
+  showSocials: Boolean
+  website: String
+}
+
+type User {
+  avatar: String
+  bio: String
+  clubMemberships: [ClubMember!]
+  createdAt: DateTime!
+  displayName: String
+  email: String!
+  emailVerified: Boolean!
+  firstName: String!
+  fullName: String!
+  googleId: String
+  graduationYear: Int
+  id: ID!
+  instagram: String
+  lastName: String!
+  linkedIn: String
+  major: String
+  mfaEnabled: Boolean!
+  pronouns: String
+  role: UserRole!
+  showEmail: Boolean!
+  showGraduationYear: Boolean!
+  showMajor: Boolean!
+  showPronouns: Boolean!
+  showSocials: Boolean!
+  updatedAt: DateTime!
+  website: String
+}
+
+"""User role in the system"""
+enum UserRole {
+  CLUB_LEADER
+  INSTITUTION_ADMIN
+  STUDENT
+  SUPER_ADMIN
+}

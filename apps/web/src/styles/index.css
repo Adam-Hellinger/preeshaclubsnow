@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for fluid typography */
+:root {
+  --step--2: clamp(0.6944rem, 0.6874rem + 0.0352vw, 0.8rem);
+  --step--1: clamp(0.8333rem, 0.8222rem + 0.0556vw, 1rem);
+  --step-0: clamp(1rem, 0.9833rem + 0.0833vw, 1.25rem);
+  --step-1: clamp(1.2rem, 1.1758rem + 0.1208vw, 1.5625rem);
+  --step-2: clamp(1.44rem, 1.4058rem + 0.171vw, 1.9531rem);
+  --step-3: clamp(1.728rem, 1.6804rem + 0.2378vw, 2.4414rem);
+  --step-4: clamp(2.0736rem, 2.0084rem + 0.3261vw, 3.0518rem);
+  --step-5: clamp(2.4883rem, 2.3999rem + 0.4421vw, 3.8147rem);
+  
+  --primary-red: #B80003;
+  --accent-blue: #2C6BC9;
+  --text-light: #FDFFFC;
+  --dark-bg: #1F1F1F;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 font-medium rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+
+  .btn-accent {
+    @apply bg-accent-600 text-white hover:bg-accent-700 focus:ring-accent-500;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-600 text-white hover:bg-secondary-700 focus:ring-secondary-500;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-500;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-white hover:bg-white/10 border-none;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-md p-4;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-lg;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  }
+
+  .link {
+    @apply text-primary-600 hover:text-primary-700 hover:underline;
+  }
+
+  .container-app {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Header navigation button style */
+  .nav-btn {
+    @apply flex items-center gap-2 px-3 py-2 bg-transparent text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300;
+  }
+
+  .nav-btn svg {
+    @apply w-5 h-5;
+  }
+
+  .nav-btn:hover svg {
+    @apply animate-icon-rotate;
+  }
+
+  /* Club card styles */
+  .club-card {
+    @apply bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 cursor-pointer;
+  }
+
+  .club-card-image {
+    @apply w-full h-32 object-cover;
+  }
+
+  .club-card-content {
+    @apply p-4;
+  }
+
+  .club-card-title {
+    @apply font-bold text-gray-900 mb-2 line-clamp-1;
+  }
+
+  .club-card-description {
+    @apply text-sm text-gray-600 line-clamp-2;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400;
+  }
+
+  .bg-gradient-hero {
+    @apply bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900;
+  }
+
+  /* 3D Transform utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Fluid typography */
+  .text-fluid-xs { font-size: var(--step--2); }
+  .text-fluid-sm { font-size: var(--step--1); }
+  .text-fluid-base { font-size: var(--step-0); }
+  .text-fluid-lg { font-size: var(--step-1); }
+  .text-fluid-xl { font-size: var(--step-2); }
+  .text-fluid-2xl { font-size: var(--step-3); }
+  .text-fluid-3xl { font-size: var(--step-4); }
+  .text-fluid-4xl { font-size: var(--step-5); }
+}
+
+/* Starfield animation */
+@keyframes star-move {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+/* Monitor rotation for landing page */
+.monitor-container {
+  perspective: 2000px;
+  transform-style: preserve-3d;
+}
+
+.monitor {
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9a0003;
+}
